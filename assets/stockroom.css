@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Rice Chemistry Stockroom — shared design system
+   Used by the landing page (/index.html) and the map (/map/index.html).
+   Link it with a RELATIVE path so the site works on any domain:
+     landing page:  <link rel="stylesheet" href="assets/stockroom.css">
+     map page:      <link rel="stylesheet" href="../assets/stockroom.css">
+   Fonts (Rice's official web fallbacks for Copernicus and Mallory) are
+   loaded in each page's <head> — see DESIGN.md.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color — from the Rice University palette (brand.rice.edu/colors) */
+  --rice-blue:        #00205B;  /* primary brand color */
+  --rice-gray:        #7C7E7F;  /* brand gray: decorative use only (fails AA for small text on white) */
+  --midnight-blue:    #13133E;  /* body text */
+  --dark-gray:        #44474F;  /* secondary text */
+  --rich-blue:        #0A509E;  /* links, interactive states */
+  --light-blue-gray:  #ADC7DC;  /* text/lines on Rice Blue, subtle fills */
+  --light-gray:       #E0E2E6;  /* rules, borders */
+  --warm-yellow:      #E9A139;  /* the one accent: primary action, focus, highlights */
+
+  /* Roles — use these in components, not the raw colors above */
+  --color-text:          var(--midnight-blue);
+  --color-text-muted:    var(--dark-gray);
+  --color-link:          var(--rich-blue);
+  --color-brand:         var(--rice-blue);
+  --color-on-brand:      #FFFFFF;
+  --color-on-brand-muted:var(--light-blue-gray);
+  --color-accent:        var(--warm-yellow);
+  --color-on-accent:     var(--midnight-blue);
+  --color-line:          var(--light-gray);
+  --color-page:          #FFFFFF;
+  --color-surface:       #F3F6F9;  /* Light Blue Gray at ~15% over white (Rice tint method) */
+  --color-focus:         var(--warm-yellow);
+
+  /* Type — Cormorant Garamond for display only (≥ 2rem); Lato for everything else */
+  --font-display: "Cormorant Garamond", "Copernicus", Georgia, "Times New Roman", serif;
+  --font-text:    "Lato", "Mallory", "Helvetica Neue", Arial, sans-serif;
+
+  /* Modular scale, ratio 1.25 (major third), base 1.0625rem ≈ 17px */
+  --step--1: 0.85rem;
+  --step-0:  1.0625rem;
+  --step-1:  1.33rem;
+  --step-2:  1.66rem;
+  --step-3:  2.075rem;
+  --step-4:  2.6rem;
+  --step-5:  clamp(2.6rem, 2rem + 3.2vw, 4.05rem);
+
+  --leading-tight: 1.1;   /* display serif */
+  --leading-snug:  1.3;   /* headings in Lato */
+  --leading-body:  1.55;  /* running text */
+  --measure:       62ch;  /* max line length for paragraphs */
+
+  /* Space — 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Shape — radius follows hierarchy: controls are tighter than panels */
+  --radius-control: 3px;
+  --radius-panel:   8px;
+  --rule:           1px solid var(--color-line);
+
+  --page-width: 70rem;
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+
+a { color: var(--color-link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   3. Type styles
+   -------------------------------------------------------------------------- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-5);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  color: var(--color-brand);
+}
+
+.t-title {               /* section/panel titles in the serif */
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-4);
+  line-height: var(--leading-tight);
+}
+
+.t-heading {             /* section headings in the sans */
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: var(--step-1);
+  line-height: var(--leading-snug);
+  color: var(--color-brand);
+}
+
+.t-subheading {
+  font-weight: 700;
+  font-size: var(--step-0);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+.t-small { font-size: var(--step--1); color: var(--color-text-muted); }
+
+.t-figures { font-variant-numeric: tabular-nums lining-nums; }
+
+/* --------------------------------------------------------------------------
+   4. Components
+   -------------------------------------------------------------------------- */
+
+/* Buttons ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;                 /* comfortable touch target */
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-control);
+  font: 700 var(--step-0)/1 var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn--accent  { background: var(--color-accent); color: var(--color-on-accent); }
+.btn--accent:hover  { background: #F0B35C; }
+.btn--primary { background: var(--color-brand); color: var(--color-on-brand); }
+.btn--primary:hover { background: var(--rich-blue); }
+.btn--outline { background: transparent; color: var(--color-brand); border-color: var(--color-brand); }
+.btn--outline:hover { background: var(--color-surface); }
+
+/* Location tag ------------------------------------------------------------
+   The stockroom's signature element: modeled on a printed shelf label.
+   Use it anywhere a physical location appears — the room on the landing
+   page, shelf and cabinet codes on the map.                               */
+.loc-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-3);
+  border: 1px solid currentColor;
+  border-left: 6px solid var(--color-accent);
+  border-radius: var(--radius-control);
+  background: var(--color-page);
+  color: var(--color-brand);
+  font-weight: 700;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.loc-tag__code { font-size: 1.15em; letter-spacing: 0.02em; }
+.loc-tag--on-brand { background: transparent; color: var(--color-on-brand); }
+
+/* Link list ----------------------------------------------------------------
+   Rows separated by rules; the whole row is the link.                      */
+.link-list { list-style: none; margin: 0; padding: 0; border-top: var(--rule); }
+.link-list > li { border-bottom: var(--rule); }
+.link-list a {
+  display: block;
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-4) var(--space-2);
+  text-decoration: none;
+  color: inherit;
+}
+.link-list a:hover { background: var(--color-surface); }
+.link-list__label {
+  display: block;
+  font-weight: 700;
+  color: var(--color-link);
+}
+.link-list a:hover .link-list__label { text-decoration: underline; text-underline-offset: 0.18em; }
+.link-list__desc {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--step--1);
+  color: var(--color-text-muted);
+}
+
+/* Contact entry ----------------------------------------------------------- */
+.contact { display: grid; gap: var(--space-1); }
+.contact__name { font-weight: 700; color: var(--color-text); }
+.contact__role { font-size: var(--step--1); color: var(--color-text-muted); }
+.contact__lines { display: grid; gap: 2px; margin-top: var(--space-2); font-size: var(--step--1); }
+.contact__lines a { overflow-wrap: anywhere; }
+
+/* Panel (brand-colored block) --------------------------------------------- */
+.panel-brand {
+  background: var(--color-brand);
+  color: var(--color-on-brand);
+  border-radius: var(--radius-panel);
+}
+.panel-brand a:not(.btn) { color: var(--color-on-brand); }
+
+/* --------------------------------------------------------------------------
+   5. Layout helpers
+   -------------------------------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.prose { max-width: var(--measure); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

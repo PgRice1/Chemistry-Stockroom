@@ -3,44 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chemistry Stockroom · Rice University</title>
+  <title>Chemistry Stockroom | Rice University</title>
+  <meta name="description" content="Rice University Chemistry Stockroom: find items on the stockroom map, open account and special order forms, and contact stockroom staff.">
+  <meta name="theme-color" content="#00205B">
+
+  <!-- Rice's official web fallbacks: Cormorant Garamond (for Copernicus) and Lato (for Mallory) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Lato:wght@400;700&display=swap">
+
+  <link rel="stylesheet" href="assets/stockroom.css">
+
+  <!-- Page layout only. Colors, type and components live in assets/stockroom.css -->
   <style>
-    body {
-      margin: 0;
-      min-height: 100vh;
+    .site-header {
+      padding-block: var(--space-7) var(--space-6);
+    }
+    .site-header__dept {
+      font-size: var(--step--1);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .site-header__facts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3) var(--space-5);
+      margin-top: var(--space-5);
+      font-size: var(--step--1);
+      color: var(--color-text-muted);
+    }
+    .site-header__facts a { font-weight: 700; }
+
+    .home-grid {
+      display: grid;
+      gap: var(--space-6);
+      padding-bottom: var(--space-7);
+    }
+
+    /* The map panel: the one bold element on the page */
+    .map-panel {
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f5f6f8;
-      color: #00205B;
-      text-align: center;
-      padding: 1.5rem;
-      box-sizing: border-box;
+      justify-content: flex-end;
+      gap: var(--space-4);
+      min-height: 19rem;
+      padding: var(--space-6);
     }
-    h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
-    p  { color: #444; margin: 0 0 1.5rem; }
-    a.button {
-      display: inline-block;
-      padding: 0.9rem 1.75rem;
-      background: #00205B;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: 600;
+    .map-panel::before {             /* faint floor-plan grid, fading toward the text */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(173, 199, 220, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(173, 199, 220, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+              mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+      pointer-events: none;
     }
-    a.button:hover { background: #0a3a8c; }
-    footer { margin-top: 1.5rem; font-size: 1.0rem; color: #666; }
-    footer a { color: #00205B; }
+    .map-panel > * { position: relative; }
+    .map-panel .t-title { color: var(--color-on-brand); }
+    .map-panel p {
+      max-width: 36ch;
+      color: var(--color-on-brand-muted);
+    }
+    .map-panel .btn { align-self: flex-start; margin-top: var(--space-2); }
+
+    .forms h2 { margin-bottom: var(--space-4); }
+    .forms h3 { margin: var(--space-5) 0 var(--space-2); }
+    .forms h3:first-of-type { margin-top: 0; }
+
+    .contacts {
+      padding-block: var(--space-6) var(--space-7);
+      border-top: var(--rule);
+    }
+    .contacts h2 { margin-bottom: var(--space-5); }
+    .contacts__grid {
+      display: grid;
+      gap: var(--space-5) var(--space-6);
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+
+    .site-footer {
+      padding-block: var(--space-5) var(--space-6);
+      border-top: var(--rule);
+    }
+    .site-footer p + p { margin-top: var(--space-2); }
+
+    @media (min-width: 56rem) {
+      .site-header { padding-block: var(--space-8) var(--space-6); }
+      .home-grid {
+        grid-template-columns: 7fr 5fr;
+        gap: var(--space-7);
+        align-items: stretch;
+      }
+      .map-panel { min-height: 24rem; padding: var(--space-7); }
+    }
   </style>
 </head>
 <body>
-  <h1>Rice Chemistry Stockroom</h1>
-  <p>More changes coming soon.</p>
-  <a class="button" href="map/">Open the Stockroom Map &amp; Catalogue</a>
-  <footer>
-    <a href="https://chemistry.rice.edu/research-resources/chemistry-stockroom">Department stockroom page</a>
+
+  <header class="site-header wrap">
+    <p class="site-header__dept">Department of Chemistry, Rice University</p>
+    <h1 class="t-display">Chemistry Stockroom</h1>
+    <div class="site-header__facts">
+      <span class="loc-tag" aria-label="Location: Space Science Building, Room 113A">
+        Space Science <span class="loc-tag__code">113A</span>
+      </span>
+      <span>Monday to Friday, 8 a.m. to 5 p.m. Closed Rice holidays.</span>
+      <a class="t-figures" href="tel:+17133483275">713-348-3275</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="home-grid wrap">
+
+      <section class="map-panel panel-brand" aria-labelledby="map-heading">
+        <h2 id="map-heading" class="t-title">Find an item</h2>
+        <p>Search the catalogue by name, catalog number or location, and see which shelf it&rsquo;s on.</p>
+        <a class="btn btn--accent" href="map/">Open the stockroom map</a>
+      </section>
+
+      <section class="forms" aria-labelledby="forms-heading">
+        <h2 id="forms-heading" class="t-heading">Forms</h2>
+
+        <h3 class="t-subheading">Stockroom accounts</h3>
+        <ul class="link-list" role="list">
+          <li>
+            <a href="https://chemistry.rice.edu/stockroom-account-form">
+              <span class="link-list__label">New stockroom account</span>
+              <span class="link-list__desc">Set up purchasing for your lab or department.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chemistry.rice.edu/modify-user-form">
+              <span class="link-list__label">Modify an account</span>
+              <span class="link-list__desc">Change who can buy on an existing account.</span>
+            </a>
+          </li>
+        </ul>
+
+        <h3 class="t-subheading">Orders</h3>
+        <ul class="link-list" role="list">
+          <li>
+            <a href="https://chemistry.rice.edu/special-order-form">
+              <span class="link-list__label">Special order</span>
+              <span class="link-list__desc">Request items the stockroom doesn&rsquo;t keep in stock.</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://chemistry.rice.edu/compressed-gas-orders">
+              <span class="link-list__label">Compressed gas order</span>
+              <span class="link-list__desc">Order gas cylinders for delivery to your lab.</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+
+    <section class="wrap" aria-labelledby="contacts-heading">
+      <div class="contacts">
+      <h2 id="contacts-heading" class="t-heading">Contacts</h2>
+      <ul class="contacts__grid" role="list">
+        <li class="contact">
+          <span class="contact__name">Javier J. Chavez</span>
+          <span class="contact__role">Stockroom and Shipping/Receiving Manager</span>
+          <span class="contact__lines">
+            <a class="t-figures" href="tel:+17133483257">713-348-3257</a>
+            <a href="mailto:jjc5@rice.edu">jjc5@rice.edu</a>
+            <span>Space Science 113B</span>
+          </span>
+        </li>
+        <li class="contact">
+          <span class="contact__name">Sydney Kolar</span>
+          <span class="contact__role">Stockroom Accountant</span>
+          <span class="contact__lines">
+            <a class="t-figures" href="tel:+17133483275">713-348-3275</a>
+            <a href="mailto:sak12@rice.edu">sak12@rice.edu</a>
+            <span>Space Science 113B</span>
+          </span>
+        </li>
+        <li class="contact">
+          <span class="contact__name">Israel Ramirez Jr.</span>
+          <span class="contact__role">Shipping/Receiving Coordinator, Space Science</span>
+          <span class="contact__lines">
+            <a class="t-figures" href="tel:+17133483659">713-348-3659</a>
+            <a href="mailto:ir28@rice.edu">ir28@rice.edu</a>
+            <span>Space Science 100</span>
+          </span>
+        </li>
+        <li class="contact">
+          <span class="contact__name">Robert Anderson</span>
+          <span class="contact__role">Shipping/Receiving Coordinator, O&rsquo;Connor</span>
+          <span class="contact__lines">
+            <a class="t-figures" href="tel:+17133482729">713-348-2729</a>
+            <a href="mailto:randerson@rice.edu">randerson@rice.edu</a>
+            <span>O&rsquo;Connor Engineering and Science 164</span>
+          </span>
+        </li>
+      </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="site-footer">
+    <p class="t-small">The stockroom serves Rice departments, research groups and service centers with a valid funding source.</p>
+    <p class="t-small">
+      <a href="https://chemistry.rice.edu/research-resources/chemistry-stockroom">Stockroom page on the Chemistry Department site</a>
+    </p>
+    </div>
   </footer>
+
 </body>
 </html>
